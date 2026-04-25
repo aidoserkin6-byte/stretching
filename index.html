@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Маржан | Stretch & Movement — Астана</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #FAF7F2;
+            font-family: 'Inter', sans-serif;
+            color: #2C2C2C;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* плавный скролл для всех якорей */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* типографика */
+        h1, h2, h3, .logo-text, .hero-title, .section-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+            color: #2C2C2C;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #4ECDC4, #FF6B9D);
+            border-radius: 3px;
+            transition: width 0.4s ease;
+        }
+        .section-title:hover:after {
+            width: 100%;
+        }
+
+        /* навбар */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(0px);
+            background: transparent;
+        }
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.96);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            padding: 0.8rem 5%;
+            backdrop-filter: blur(8px);
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.8rem;
+            font-weight: 600;
+            font-family: 'Playfair Display', serif;
+        }
+        .logo-icon {
+            position: relative;
+            width: 44px;
+            height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        /* стилизованная буква М + плавная линия (каллиграфия) */
+        .logo-morph {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #4ECDC4;
+            position: relative;
+            display: inline-block;
+            transform: rotate(-2deg);
+        }
+        .logo-morph::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            right: -20px;
+            width: 28px;
+            height: 2px;
+            background: #FF6B9D;
+            border-radius: 2px;
+            transform: skewX(-15deg);
+            opacity: 0.8;
+        }
+        .logo-morph span {
+            position: absolute;
+            bottom: -12px;
+            left: 20px;
+            width: 35px;
+            height: 35px;
+            border-left: 2px solid #E8B923;
+            border-bottom: 2px solid #E8B923;
+            border-radius: 0 0 0 12px;
+            transform: rotate(-10deg);
+            opacity: 0.6;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #2C2C2C;
+            font-weight: 500;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+        .nav-links a:hover {
+            color: #4ECDC4;
+        }
+        .burger {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        /* кнопки */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: #E8B923;
+            color: #2C2C2C;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.03);
+        }
+        .btn-primary:hover {
+            background: #d4a81e;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px rgba(232,185,35,0.2);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #4ECDC4;
+            color: #2C2C2C;
+        }
+        .btn-outline:hover {
+            background: #4ECDC4;
+            color: white;
+            transform: translateY(-2px);
+        }
+        .whatsapp-sticky {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #25D366;
+            width: 56px;
+            height: 56px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 99;
+            transition: 0.2s;
+            text-decoration: none;
+        }
+        .whatsapp-sticky:hover {
+            transform: scale(1.05);
+            background: #20b859;
+        }
+        /* секции */
+        section {
+            padding: 100px 5% 80px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+            padding-top: 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-content {
+            flex: 1.2;
+        }
+        .hero-media {
+            flex: 1;
+            position: relative;
+        }
+        .hero-title {
+            font-size: 3.8rem;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        .hero-title span {
+            color: #FF6B9D;
+            font-style: italic;
+        }
+        .hero-desc {
+            font-size: 1.2rem;
+            margin: 1rem 0 2rem;
+            color: #4a4a4a;
+        }
+        .hero-badge {
+            background: rgba(78,205,196,0.1);
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #4ECDC4;
+            margin-bottom: 1rem;
+        }
+        /* плавная анимация линий при скролле */
+        .stretch-shape {
+            position: absolute;
+            bottom: 10%;
+            right: 0;
+            width: 200px;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+        .parallax-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 40%, rgba(78,205,196,0.03) 0%, rgba(255,107,157,0.02) 100%);
+            z-index: -1;
+            transform: translateZ(0);
+        }
+        /* карточки занятий */
+        .cards-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.8rem;
+            width: 280px;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.02), 0 0 0 1px rgba(0,0,0,0.01);
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 35px -12px rgba(0,0,0,0.1);
+        }
+        .card i {
+            font-size: 2.4rem;
+            color: #4ECDC4;
+            margin-bottom: 1rem;
+        }
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+        .card p {
+            color: #5a5a5a;
+            font-size: 0.9rem;
+        }
+        .card .line-hover {
+            width: 40px;
+            height: 2px;
+            background: #FF6B9D;
+            margin-top: 1rem;
+            transition: width 0.3s;
+        }
+        .card:hover .line-hover {
+            width: 70px;
+        }
+        /* о тренере */
+        .about-wrap {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .about-img {
+            flex: 1;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+        }
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        .about-img:hover img {
+            transform: scale(1.02);
+        }
+        .about-text {
+            flex: 1;
+        }
+        .about-text p {
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+        /* таблица расписания */
+        .schedule-table {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            margin-bottom: 2rem;
+        }
+        .schedule-row {
+            display: flex;
+            border-bottom: 1px solid #f0ebe3;
+            padding: 1rem 1.5rem;
+            transition: background 0.2s;
+        }
+        .schedule-row:hover {
+            background: #fefaf5;
+        }
+        .schedule-day {
+            width: 130px;
+            font-weight: 700;
+            color: #4ECDC4;
+        }
+        .schedule-time {
+            width: 140px;
+        }
+        .schedule-name {
+            flex: 1;
+        }
+        .schedule-price {
+            font-weight: 600;
+            color: #E8B923;
+        }
+        @media (max-width: 700px) {
+            .schedule-row {
+                flex-wrap: wrap;
+                gap: 0.3rem;
+            }
+            .schedule-day, .schedule-time, .schedule-name, .schedule-price {
+                width: auto;
+            }
+        }
+        .contact-block {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+        .contact-info {
+            background: white;
+            border-radius: 28px;
+            padding: 2rem;
+            flex: 1;
+        }
+        .big-phone {
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 1rem 0;
+            letter-spacing: -0.02em;
+        }
+        .social-icons a {
+            font-size: 1.8rem;
+            margin-right: 1rem;
+            color: #4ECDC4;
+            transition: 0.2s;
+            text-decoration: none;
+        }
+        .social-icons a:hover {
+            color: #FF6B9D;
+            transform: translateY(-3px);
+            display: inline-block;
+        }
+        .reviews {
+            background: #fff9f2;
+            border-radius: 48px;
+            margin: 2rem 0;
+        }
+        .review-grid {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .review-card {
+            background: white;
+            border-radius: 24px;
+            padding: 1.5rem;
+            flex: 1;
+            min-width: 240px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            border: 1px solid #f0e5d8;
+        }
+        .review-card i {
+            color: #E8B923;
+            margin-bottom: 0.5rem;
+        }
+        footer {
+            background: #fffcf7;
+            padding: 2rem 5%;
+            text-align: center;
+            border-top: 1px solid #efe5db;
+            font-size: 0.85rem;
+        }
+        /* мобильные */
+        @media (max-width: 880px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                background: white;
+                flex-direction: column;
+                width: 70%;
+                height: calc(100vh - 70px);
+                padding: 2rem;
+                gap: 1.8rem;
+                transition: 0.3s;
+                box-shadow: -5px 0 20px rgba(0,0,0,0.05);
+                border-radius: 20px 0 0 20px;
+            }
+            .nav-links.active {
+                right: 0;
+            }
+            .burger {
+                display: block;
+            }
+            .hero-title {
+                font-size: 2.6rem;
+            }
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            .section-title:after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            .section-title {
+                text-align: center;
+                display: block;
+            }
+        }
+        /* линии тянутся при скролле (эффект) */
+        .fluid-line {
+            transition: all 0.2s linear;
+        }
+        img {
+            max-width: 100%;
+        }
+        button {
+            background: none;
+            border: none;
+        }
+        .sticky-bottom-phone {
+            display: none;
+        }
+        @media (max-width: 640px) {
+            .whatsapp-sticky {
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+        /* анимация появления */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="logo">
+            <div class="logo-icon">
+                <span class="logo-morph">М<span></span></span>
+            </div>
+            <span style="font-weight: 500; font-size: 1.4rem;">аржан Stretch</span>
+        </div>
+        <div class="burger" id="burgerBtn">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Главная</a></li>
+            <li><a href="#about">Обо мне</a></li>
+            <li><a href="#classes">Занятия</a></li>
+            <li><a href="#schedule">Расписание</a></li>
+            <li><a href="#reviews">Отзывы</a></li>
+            <li><a href="#contact">Контакты</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero секция -->
+    <section id="home" class="hero">
+        <div class="parallax-bg"></div>
+        <div class="hero-content">
+            <div class="hero-badge"><i class="fas fa-feather-alt"></i> Fluid Minimalism · Stretch & Dance</div>
+            <h1 class="hero-title">Гибкость <span>как танец</span><br>с Маржан</h1>
+            <p class="hero-desc">Стретчинг для тела и души. Твой тренер по гармоничному движению, мягкой силе и глубокому расслаблению. Астана.</p>
+            <a href="https://wa.me/77016261046?text=Здравствуйте!%20Хочу%20записаться%20на%20стретчинг" class="btn btn-primary" target="_blank"><i class="fab fa-whatsapp"></i> Записаться через WhatsApp</a>
+        </div>
+        <div class="hero-media">
+            <!-- абстрактная плавная линия вместо фото, но позже визуально мягко -->
+            <svg width="100%" height="300" viewBox="0 0 400 400" style="max-width: 380px; margin: auto; display: block;" fill="none">
+                <path d="M80,280 C120,200 180,150 220,180 C260,210 290,270 320,230" stroke="#4ECDC4" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 3" fill="none"/>
+                <path d="M80,280 C100,250 130,240 150,260 C170,280 190,320 220,310 C250,300 280,250 320,230" stroke="#FF6B9D" stroke-width="2" opacity="0.6"/>
+                <circle cx="80" cy="280" r="6" fill="#E8B923" />
+                <circle cx="320" cy="230" r="5" fill="#4ECDC4" />
+                <text x="160" y="370" font-size="12" fill="#aaa">плавная линия растяжки</text>
+            </svg>
+        </div>
+        <div class="stretch-shape"></div>
+    </section>
+
+    <!-- О Маржан -->
+    <section id="about">
+        <h2 class="section-title">О Маржан</h2>
+        <div class="about-wrap">
+            <div class="about-img">
+                <!-- фото тренера в стретчинге (можно заменять реальное) -->
+                <img src="https://placehold.co/600x700/FAF7F2/4ECDC4?text=Маржан+Stretch" alt="Маржан стретчинг" style="background:#F0ebe3; object-fit:cover;">
+            </div>
+            <div class="about-text">
+                <p><strong>Маржан</strong> — сертифицированный тренер по стретчингу и танцевальной растяжке с 7-летним стажем. Моя философия: <strong>нежность к телу + осознанное движение</strong> — путь к свободе, легкости и здоровью без боли.</p>
+                <p>Я объединяю элементы йоги, танца и миофасциального расслабления, чтобы каждый почувствовал радость от каждого сантиметра своего тела. В моих занятиях нет места грубой силе — только дыхание, плавность и вау-эффект от результата.</p>
+                <p>Создаю атмосферу спа-уровня, но с энергией танца. Двигайся красиво, тянись с удовольствием!</p>
+                <a href="#classes" class="btn btn-outline" style="margin-top: 0.5rem;">Перейти к занятиям</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Занятия -->
+    <section id="classes">
+        <h2 class="section-title">Направления</h2>
+        <div class="cards-grid">
+            <div class="card">
+                <i class="fas fa-child"></i>
+                <h3>Стретчинг для начинающих</h3>
+                <p>Мягкое погружение в мир гибкости. Убираем зажимы, улучшаем подвижность суставов.</p>
+                <div class="line-hover"></div>
+            </div>
+            <div class="card">
+                <i class="fas fa-music"></i>
+                <h3>Танцевальный стретчинг</h3>
+                <p>Идеально для танцоров: шпагаты, гибкость спины, выразительность движений.</p>
+                <div class="line-hover"></div>
+            </div>
+            <div class="card">
+                <i class="fas fa-spa"></i>
+                <h3>Глубокий стретчинг + релакс</h3>
+                <p>Восстановление, работа с фасциями, полное расслабление и снятие стресса.</p>
+                <div class="line-hover"></div>
+            </div>
+            <div class="card">
+                <i class="fas fa-user-check"></i>
+                <h3>Индивидуальные занятия</h3>
+                <p>Твой личный прогресс с моим вниманием 100% времени. Любые цели и особенности.</p>
+                <div class="line-hover"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Расписание и цены -->
+    <section id="schedule">
+        <h2 class="section-title">Расписание & цены</h2>
+        <div class="schedule-table">
+            <div class="schedule-row">
+                <div class="schedule-day">ПН / СР</div>
+                <div class="schedule-time">10:00, 18:30</div>
+                <div class="schedule-name">Стретчинг (база)</div>
+                <div class="schedule-price">4500 ₸</div>
+            </div>
+            <div class="schedule-row">
+                <div class="schedule-day">ВТ / ЧТ</div>
+                <div class="schedule-time">12:00, 19:30</div>
+                <div class="schedule-name">Танцевальный стретчинг</div>
+                <div class="schedule-price">5000 ₸</div>
+            </div>
+            <div class="schedule-row">
+                <div class="schedule-day">ПТ</div>
+                <div class="schedule-time">17:00</div>
+                <div class="schedule-name">Глубокий стретчинг + релакс</div>
+                <div class="schedule-price">5500 ₸</div>
+            </div>
+            <div class="schedule-row">
+                <div class="schedule-day">СБ</div>
+                <div class="schedule-time">11:00, 13:00</div>
+                <div class="schedule-name">Индивидуально / по записи</div>
+                <div class="schedule-price">8000 ₸</div>
+            </div>
+        </div>
+        <div style="text-align: center;">
+            <a href="https://wa.me/77016261046?text=Запись%20на%20занятие%20по%20расписанию" class="btn btn-primary" target="_blank"><i class="fab fa-whatsapp"></i> Записаться в WhatsApp</a>
+        </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section id="reviews">
+        <h2 class="section-title">Отзывы</h2>
+        <div class="review-grid">
+            <div class="review-card">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <p>"После занятий с Маржан тело стало намного легче! Почувствовала настоящую гибкость спины, а атмосфера на тренировках — как SPA. Рекомендую!"</p>
+                <strong>— Алия, 3 месяца</strong>
+            </div>
+            <div class="review-card">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <p>"Очень бережный подход, я боялась растяжки, но Маржан объяснила всё про безопасность. Результат — сел на шпагат через 2 месяца! Танцевальный стретчинг 🔥"</p>
+                <strong>— Дана, танцор</strong>
+            </div>
+            <div class="review-card">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <p>"Глубокий релакс — это нечто. Мышцы расслабляются как после массажа. Очень благодарна Маржан за чуткость и профессионализм."</p>
+                <strong>— Жанна</strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты (адрес: Астана, без точной улицы) -->
+    <section id="contact">
+        <h2 class="section-title">Контакты</h2>
+        <div class="contact-block">
+            <div class="contact-info">
+                <i class="fas fa-phone-alt" style="color:#4ECDC4; font-size: 1.5rem;"></i>
+                <div class="big-phone">+7 701 626 10 46</div>
+                <div class="social-icons">
+                    <a href="https://wa.me/77016261046" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                    <a href="#" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
+                </div>
+                <p style="margin-top: 1rem;"><i class="fas fa-map-marker-alt"></i> г. Астана, уточняйте точный адрес при записи</p>
+                <p>По всем вопросам пишите в WhatsApp — отвечаю быстро 🌸</p>
+            </div>
+            <div class="contact-info" style="background: white;">
+                <i class="fas fa-clock"></i>
+                <h3 style="margin: 1rem 0 0.5rem;">Часы работы студии</h3>
+                <p>Ежедневно 09:00 – 21:00 (по записи)</p>
+                <p>Индивидуальные занятия возможны в удобное время</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="logo" style="justify-content: center; margin-bottom: 0.8rem;">
+            <span class="logo-morph" style="font-size: 1.8rem;">М</span>
+            <span>Marzhan Stretch</span>
+        </div>
+        <p>+7 701 626 10 46 | студия в Астане</p>
+        <p>© Marzhan Stretch 2026 — Fluid Minimalism & Energy of Dance</p>
+    </footer>
+
+    <a href="https://wa.me/77016261046?text=Привет! Хочу записаться на стретчинг к Маржан" class="whatsapp-sticky" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // навбар скролл + анимация появления элементов
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            // запуск видимости элементов
+            document.querySelectorAll('.fade-up').forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight - 100) {
+                    el.classList.add('visible');
+                }
+            });
+        });
+        // мобильное меню
+        const burger = document.getElementById('burgerBtn');
+        const navLinks = document.getElementById('navLinks');
+        burger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // добавим классы fade-up для плавных анимаций
+        const sectionsToAnimate = document.querySelectorAll('.card, .about-wrap, .schedule-table, .review-card, .contact-block');
+        sectionsToAnimate.forEach(el => {
+            el.classList.add('fade-up');
+        });
+        // триггер показа
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // дополнительная "плавная линия" при скролле в hero фоне
+        const heroBg = document.querySelector('.parallax-bg');
+        window.addEventListener('scroll', () => {
+            if (heroBg) {
+                let scrollPos = window.scrollY;
+                heroBg.style.transform = `translateY(${scrollPos * 0.15}px)`;
+            }
+        });
+        // чиним баг с первым экраном, мобильное меню
+    </script>
+</body>
+</html>
